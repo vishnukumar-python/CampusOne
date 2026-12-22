@@ -1,0 +1,665 @@
+/* =========================================
+   CAMPUSONE - HOME PAGE
+========================================= */
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.hero {
+    max-width: 1200px;
+    min-height: 650px;
+
+    margin: 0 auto;
+    padding: 90px 24px;
+
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+
+    align-items: center;
+    gap: 60px;
+
+    position: relative;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            #eef2ff 0%,
+            transparent 45%
+        ),
+        radial-gradient(
+            circle at bottom right,
+            #f5f3ff 0%,
+            transparent 40%
+        ),
+        #f8faff;
+}
+
+
+/* HERO BACKGROUND EFFECT */
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+
+    width: 420px;
+    height: 420px;
+
+    background: #5b5ff5;
+
+    opacity: .08;
+
+    filter: blur(120px);
+
+    border-radius: 50%;
+
+    top: -120px;
+    right: -100px;
+
+    z-index: 0;
+}
+
+
+.hero::after {
+    content: "";
+
+    position: absolute;
+
+    width: 300px;
+    height: 300px;
+
+    background: #8b5cf6;
+
+    opacity: .07;
+
+    filter: blur(100px);
+
+    border-radius: 50%;
+
+    left: -100px;
+    bottom: -100px;
+
+    z-index: 0;
+}
+
+
+/* =========================================
+   AI BADGE
+========================================= */
+
+.ai-badge {
+    display: inline-block;
+
+    background: #eeefff;
+
+    color: #5256d8;
+
+    padding: 9px 15px;
+
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   HERO TITLE
+========================================= */
+
+.hero h1 {
+    max-width: 650px;
+
+    font-size: 58px;
+
+    line-height: 1.08;
+
+    letter-spacing: -2px;
+}
+
+
+.hero h1 span {
+    display: block;
+
+    color: #5b5ff5;
+}
+
+
+/* =========================================
+   HERO PARAGRAPH
+========================================= */
+
+.hero-content > p {
+    max-width: 590px;
+
+    margin-top: 24px;
+
+    color: #687083;
+
+    font-size: 18px;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   DASHBOARD PREVIEW
+========================================= */
+
+.hero-visual {
+    width: 100%;
+}
+
+
+.dashboard-preview {
+
+    background: rgba(255,255,255,.25);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255,255,255,.35);
+
+    padding: 22px;
+
+    border-radius: 28px;
+
+    box-shadow:
+        0 25px 60px rgba(91,95,245,.15);
+
+    transition: .35s ease;
+
+    overflow: hidden;
+}
+
+
+.dashboard-preview:hover {
+
+    transform:
+        translateY(-8px)
+        rotateX(2deg)
+        rotateY(-2deg);
+
+    box-shadow:
+        0 40px 80px rgba(91,95,245,.22);
+}
+
+
+/* =========================================
+   PREVIEW TOP DOTS
+========================================= */
+
+.preview-header {
+    display: flex;
+
+    gap: 7px;
+
+    padding-bottom: 15px;
+}
+
+
+.preview-header span {
+
+    width: 10px;
+    height: 10px;
+
+    background: #6f7486;
+
+    border-radius: 50%;
+}
+
+
+/* =========================================
+   PREVIEW CONTENT
+========================================= */
+
+.preview-content {
+
+    background: rgba(255,255,255,.88);
+
+    backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255,255,255,.6);
+
+    border-radius: 24px;
+
+    padding: 28px;
+
+    box-shadow:
+        0 20px 45px rgba(25,35,80,.12);
+}
+
+
+/* =========================================
+   PREVIEW TOP
+========================================= */
+
+.preview-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    margin-bottom: 28px;
+}
+
+
+.preview-top .dashboard-label {
+
+    font-size: .75rem;
+
+    letter-spacing: 2px;
+
+    text-transform: uppercase;
+
+    color: #6c63ff;
+
+    font-weight: 700;
+
+    margin: 0 0 8px;
+}
+
+
+.preview-top h2 {
+
+    font-size: 2rem;
+
+    color: #172033;
+
+    margin: 0;
+}
+
+
+.dashboard-date {
+
+    display: block;
+
+    margin-top: 8px;
+
+    color: #7b8595;
+
+    font-size: .95rem;
+}
+
+
+.online-badge {
+
+    background: #e9fff0;
+
+    color: #19a35b;
+
+    padding: 8px 16px;
+
+    border-radius: 50px;
+
+    font-size: .85rem;
+
+    font-weight: 600;
+}
+
+
+/* =========================================
+   PREVIEW STATS GRID
+========================================= */
+
+.preview-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 18px;
+
+    margin: 28px 0;
+}
+
+
+.preview-grid .stat-card {
+
+    background: #fff;
+
+    border-radius: 18px;
+
+    padding: 18px;
+
+    border: 1px solid #edf1f7;
+
+    transition: .3s ease;
+}
+
+
+.preview-grid .stat-card:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 12px 25px rgba(0,0,0,.08);
+}
+
+
+.preview-grid .stat-card span {
+
+    display: block;
+
+    color: #7b8595;
+
+    font-size: .9rem;
+
+    margin-bottom: 10px;
+}
+
+
+.preview-grid .stat-card strong {
+
+    display: block;
+
+    font-size: 1.8rem;
+
+    color: #172033;
+}
+
+
+/* =========================================
+   SCHEDULE CARD
+========================================= */
+
+.schedule-card {
+
+    background: #f8faff;
+
+    border-radius: 20px;
+
+    padding: 22px;
+
+    border: 1px solid #edf1f7;
+}
+
+
+.schedule-card h4 {
+
+    margin: 0 0 15px;
+
+    color: #172033;
+}
+
+
+.schedule-card ul {
+
+    list-style: none;
+
+    padding: 0;
+
+    margin: 0;
+}
+
+
+.schedule-card li {
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid #eceff5;
+
+    color: #4b5563;
+}
+
+
+.schedule-card li:last-child {
+
+    border-bottom: none;
+}
+
+
+/* =========================================
+   FEATURES SECTION
+========================================= */
+
+.features-section {
+
+    padding: 100px 24px;
+
+    background: #fff;
+}
+
+
+/* SECTION HEADING */
+
+.section-heading {
+
+    max-width: 700px;
+
+    margin: 0 auto 70px;
+
+    text-align: center;
+}
+
+
+.section-heading span {
+
+    display: inline-block;
+
+    background: #eef2ff;
+
+    color: #5b5ff5;
+
+    padding: 8px 18px;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 18px;
+}
+
+
+.section-heading h2 {
+
+    font-size: 46px;
+
+    color: #172033;
+
+    margin-bottom: 18px;
+}
+
+
+.section-heading p {
+
+    font-size: 18px;
+
+    color: #6b7280;
+
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   FEATURE GRID
+========================================= */
+
+.feature-grid {
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(270px,1fr));
+
+    gap: 28px;
+}
+
+
+/* =========================================
+   FEATURE CARD
+========================================= */
+
+.feature-card {
+
+    background: #fff;
+
+    border: 1px solid #edf1f7;
+
+    border-radius: 24px;
+
+    padding: 35px 30px;
+
+    transition: .35s;
+
+    position: relative;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.04);
+}
+
+
+.feature-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            135deg,
+            #5b5ff5,
+            #8b5cf6
+        );
+
+    opacity: 0;
+
+    transition: .35s;
+}
+
+
+.feature-card:hover {
+
+    transform: translateY(-10px);
+
+    box-shadow:
+        0 30px 60px rgba(91,95,245,.15);
+}
+
+
+.feature-card:hover::before {
+
+    opacity: .04;
+}
+
+
+.feature-card > * {
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* =========================================
+   FEATURE ICON
+========================================= */
+
+.feature-icon {
+
+    width: 70px;
+    height: 70px;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    background: #eef2ff;
+
+    border-radius: 18px;
+
+    color: #5b5ff5;
+
+    font-size: 32px;
+
+    margin-bottom: 25px;
+
+    transition: .35s;
+}
+
+
+.feature-card:hover .feature-icon {
+
+    transform:
+        scale(1.1)
+        rotate(8deg);
+}
+
+
+/* =========================================
+   FEATURE CONTENT
+========================================= */
+
+.feature-card h3 {
+
+    font-size: 24px;
+
+    color: #172033;
+
+    margin-bottom: 16px;
+}
+
+
+.feature-card p {
+
+    color: #6b7280;
+
+    line-height: 1.8;
+
+    margin-bottom: 28px;
+}
+
+
+.feature-card a {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    color: #5b5ff5;
+
+    text-decoration: none;
+
+    font-weight: 700;
+
+    transition: .3s;
+}
+
+
+.feature-card:hover a {
+
+    gap: 14px;
+}
+.schedule-card i{
+    color:#6c63ff;
+    margin-right:10px;
+    font-size:18px;
+}
+
+.preview-top h2 i{
+    color:#6c63ff;
+    font-size:28px;
+    margin-left:10px;
+}

@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Review Assignment | CampusOne
+{% endblock %}
+
+{% block content %}
+
+<div class="container" style="max-width:900px; margin:50px auto;">
+
+    <h1>Review Assignment</h1>
+
+    <hr>
+
+    <h3>Student Information</h3>
+
+    <p><strong>Name:</strong> {{ submission.student.username }}</p>
+
+    <p><strong>Course:</strong> {{ submission.student.course }}</p>
+
+    <p><strong>Semester:</strong> {{ submission.student.semester }}</p>
+
+    <p><strong>Subject:</strong> {{ submission.assignment.subject.name }}</p>
+
+    <p><strong>Assignment:</strong> {{ submission.assignment.title }}</p>
+
+    <hr>
+
+    <a
+        href="{{ submission.file.url }}"
+        target="_blank"
+        class="table-btn"
+    >
+        📄 Download Submitted PDF
+    </a>
+
+    <br><br>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <div style="margin-bottom:20px;">
+
+            <label><strong>Marks</strong></label>
+
+            {{ form.marks }}
+
+        </div>
+
+        <div style="margin-bottom:20px;">
+
+            <label><strong>Feedback</strong></label>
+
+            {{ form.feedback }}
+
+        </div>
+
+        <div style="margin-bottom:20px;">
+
+            <label>
+
+                {{ form.is_reviewed }}
+
+                Mark as Reviewed
+
+            </label>
+
+        </div>
+
+        <button
+            type="submit"
+            class="table-btn"
+        >
+            Save Review
+        </button>
+
+    </form>
+
+</div>
+
+{% endblock %}

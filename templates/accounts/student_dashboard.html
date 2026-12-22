@@ -1,0 +1,430 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Student Dashboard | CampusOne
+{% endblock %}
+
+
+{% block content %}
+
+<section class="student-dashboard">
+
+    <!-- =====================================
+         WELCOME SECTION
+    ====================================== -->
+
+    <div class="dashboard-welcome">
+
+        <div>
+
+            <span class="dashboard-label">
+                STUDENT DASHBOARD
+            </span>
+
+            <h1>
+                Welcome,
+                {{ user.first_name|default:user.username }} 👋
+            </h1>
+
+            <p>
+                Here's what's happening with your campus today.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         OVERVIEW CARDS
+    ====================================== -->
+
+    <div class="dashboard-stats">
+
+        <!-- Attendance -->
+
+        <div class="stat-card">
+
+            <span>
+                📊 Attendance
+            </span>
+
+            <h2>
+                {{ attendance_percentage }}%
+            </h2>
+
+            <p>
+                {{ present_classes }}/{{ total_classes }}
+                Classes Attended
+            </p>
+
+        </div>
+
+        <!-- Assignments -->
+
+        <div class="stat-card">
+
+            <span>
+                📝 Assignments
+            </span>
+
+            <h2>
+                03
+            </h2>
+
+            <p>
+                Pending assignments
+            </p>
+
+        </div>
+
+
+        <!-- Subjects -->
+
+        <div class="stat-card">
+
+            <span>
+                📚 Subjects
+            </span>
+
+            <h2>
+                {{ subjects|length }}
+            </h2>
+
+            <p>
+                Current semester
+            </p>
+
+        </div>
+
+
+        <!-- Opportunities -->
+
+        <div class="stat-card">
+
+            <span>
+                💼 Opportunities
+            </span>
+
+            <h2>
+                07
+            </h2>
+
+            <p>
+                Job & internship matches
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         MY SUBJECTS
+    ====================================== -->
+
+    <section class="my-subjects-section">
+
+        <div class="section-heading">
+
+            <span class="dashboard-label">
+                ACADEMICS
+            </span>
+
+            <h2>
+                My Subjects
+            </h2>
+
+            <p>
+                Explore your current semester subjects
+                and learning resources.
+            </p>
+
+        </div>
+
+
+        <div class="subjects-grid">
+
+            {% for subject in subjects %}
+
+            <div class="subject-card">
+
+                <!-- Subject Top -->
+
+                <div class="subject-card-top">
+
+                    <div class="subject-icon">
+                        <i class="bi bi-journal-bookmark-fill"></i>
+                    </div>
+
+                    <span class="subject-code">
+                        {{ subject.code }}
+                    </span>
+
+                </div>
+
+
+                <!-- Subject Name -->
+
+                <h3>
+                    {{ subject.name }}
+                </h3>
+
+
+                <!-- Semester -->
+
+                <p class="subject-semester">
+
+                    Semester
+                    {{ subject.semester.number }}
+
+                </p>
+
+
+                <!-- Subject Information -->
+
+                <div class="subject-info">
+
+                    <span>
+                        🎓 {{ subject.credits }} Credits
+                    </span>
+
+                    <span>
+                        ● Active
+                    </span>
+
+                </div>
+
+
+                <!-- Subject Button -->
+
+                <a href="{% url 'academics:subject_detail' subject.id %}" class="subject-btn">
+                    View Subject →
+                </a>
+            </div>
+
+
+            {% empty %}
+
+            <!-- If student has no subjects -->
+
+            <div class="no-subjects">
+
+                <h3>
+                    No subjects available
+                </h3>
+
+                <p>
+                    Your semester subjects have
+                    not been added yet.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+    <section class="my-submissions-section">
+
+        <div class="section-heading">
+            <span class="dashboard-label">
+                ASSIGNMENTS
+            </span>
+
+            <h2>My Submissions</h2>
+
+            <p>
+                Track your assignment reviews and marks.
+            </p>
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="teacher-table">
+
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Assignment</th>
+                        <th>Status</th>
+                        <th>Marks</th>
+                        <th>Feedback</th>
+                        <th>File</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for submission in submissions %}
+
+                    <tr>
+
+                        <td>
+                            {{ submission.assignment.subject.name }}
+                        </td>
+
+                        <td>
+                            {{ submission.assignment.title }}
+                        </td>
+
+                        <td>
+
+                            {% if submission.is_reviewed %}
+
+                            <span class="reviewed-badge">
+                                Reviewed
+                            </span>
+
+                            {% else %}
+
+                            <span class="pending-badge">
+                                Pending
+                            </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ submission.marks|default:"--" }}
+                        </td>
+
+                        <td>
+                            {{ submission.feedback|default:"No Feedback Yet" }}
+                        </td>
+                        <td>
+                            <a href="{{ submission.file.url }}" target="_blank" class="table-btn download-btn">
+                                Download PDF
+                            </a>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6">
+                            No submissions available.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================
+         MAIN MODULES
+    ====================================== -->
+
+    <div class="dashboard-modules">
+
+
+        <!-- Campus AI -->
+
+        <div class="module-card">
+
+            <div class="module-icon">
+                🤖
+            </div>
+
+            <h3>
+                Campus AI
+            </h3>
+
+            <p>
+                Ask questions from your notes,
+                syllabus and previous year papers.
+            </p>
+
+            <a href="#">
+                Ask Campus AI →
+            </a>
+
+        </div>
+
+
+        <!-- Smart Academics -->
+
+        <div class="module-card">
+
+            <div class="module-icon">
+                📚
+            </div>
+
+            <h3>
+                Smart Academics
+            </h3>
+
+            <p>
+                Access notes, subjects, PYQs
+                and learning resources.
+            </p>
+
+            <a href="#">
+                Open Academics →
+            </a>
+
+        </div>
+
+
+        <!-- Attendance -->
+
+        <div class="module-card">
+
+            <div class="module-icon">
+                📊
+            </div>
+
+            <h3>
+                Attendance
+            </h3>
+
+            <p>
+                Track subject-wise attendance
+                and smart attendance insights.
+            </p>
+
+            <a href="{% url 'academics:attendance_history' %}">
+                View Attendance →
+            </a>
+
+        </div>
+
+
+        <!-- Career Hub -->
+
+        <div class="module-card">
+
+            <div class="module-icon">
+                💼
+            </div>
+
+            <h3>
+                Career Hub
+            </h3>
+
+            <p>
+                Discover internships,
+                placements and skill matches.
+            </p>
+
+            <a href="#">
+                Explore Careers →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

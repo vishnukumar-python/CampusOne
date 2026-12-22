@@ -1,0 +1,286 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Attendance Intelligence | CampusOne
+{% endblock %}
+
+{% block content %}
+
+<section class="student-dashboard">
+
+    <!-- PAGE HEADER -->
+
+    <div class="dashboard-welcome">
+
+        <span class="dashboard-label">
+            Attendance Intelligence
+        </span>
+
+        <h1>
+            My Attendance
+        </h1>
+
+        <p>
+            Track your attendance performance subject-wise.
+        </p>
+
+    </div>
+
+
+    <!-- OVERALL ATTENDANCE -->
+
+    <div class="attendance-overview">
+
+        <div class="attendance-main-card">
+
+            <div class="attendance-icon">
+                📊
+            </div>
+
+            <div>
+
+                <p class="attendance-label">
+                    Overall Attendance
+                </p>
+
+                <h2>
+                    {{ overall_percentage }}%
+                </h2>
+
+            </div>
+
+        </div>
+
+
+        <div class="attendance-stat-card">
+
+            <span>
+                Total Classes
+            </span>
+
+            <strong>
+                {{ total_classes }}
+            </strong>
+
+        </div>
+
+
+        <div class="attendance-stat-card">
+
+            <span>
+                Present
+            </span>
+
+            <strong>
+                {{ present_classes }}
+            </strong>
+
+        </div>
+
+
+        <div class="attendance-stat-card">
+
+            <span>
+                Absent
+            </span>
+
+            <strong>
+                {{ absent_classes }}
+            </strong>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUBJECT-WISE ATTENDANCE -->
+
+    <div class="attendance-section">
+
+        <div class="section-heading">
+
+            <h2>
+                Subject-wise Attendance
+            </h2>
+
+            <p>
+                Your attendance performance for each subject.
+            </p>
+
+        </div>
+
+
+        <div class="attendance-grid">
+
+            {% for item in attendance_data %}
+
+            <div class="campus-card attendance-card">
+
+                <div class="attendance-card-header">
+
+                    <div>
+
+                        <span class="subject-code">
+                            {{ item.subject.code }}
+                        </span>
+
+                        <h3>
+                            {{ item.subject.name }}
+                        </h3>
+
+                    </div>
+
+                    <div class="attendance-percentage">
+
+                        {{ item.percentage }}%
+
+                    </div>
+
+                </div>
+
+
+                <div class="attendance-progress">
+
+
+                    <div class="attendance-progress-bar" data-width="{{ item.percentage }}"></div>
+                </div>
+
+
+                <div class="attendance-details">
+
+                    <div>
+                        <span>Classes</span>
+                        <strong>{{ item.total }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Present</span>
+                        <strong>{{ item.present }}</strong>
+                    </div>
+
+                    <div>
+                        <span>Absent</span>
+                        <strong>{{ item.absent }}</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <div class="campus-card">
+
+                <div class="card-icon">
+                    📚
+                </div>
+
+                <h3 class="card-title">
+                    No Subjects Available
+                </h3>
+
+                <p class="card-text">
+                    No active subjects are available for your semester.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+
+    <!-- ATTENDANCE HISTORY -->
+
+    <div class="attendance-section">
+
+        <div class="section-heading">
+
+            <h2>
+                Attendance History
+            </h2>
+
+            <p>
+                Recent attendance records.
+            </p>
+
+        </div>
+
+
+        <div class="campus-card">
+
+            <div class="table-responsive">
+
+                <table class="teacher-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>Date</th>
+                            <th>Subject</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for record in records %}
+
+                        <tr>
+
+                            <td>
+                                {{ record.date }}
+                            </td>
+
+                            <td>
+                                {{ record.subject.name }}
+                            </td>
+
+                            <td>
+
+                                {% if record.is_present %}
+
+                                <span class="reviewed-badge">
+                                    Present
+                                </span>
+
+                                {% else %}
+
+                                <span class="pending-badge">
+                                    Absent
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="3" style="text-align:center;padding:30px;">
+                                No attendance records available.
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

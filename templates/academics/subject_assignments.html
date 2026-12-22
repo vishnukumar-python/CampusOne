@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Assignments | {{ subject.name }} | CampusOne
+{% endblock %}
+
+
+{% block content %}
+
+<section class="student-dashboard">
+
+    <!-- PAGE HEADER -->
+
+    <div class="dashboard-welcome">
+
+        <span class="dashboard-label">
+            {{ subject.code }}
+        </span>
+
+        <h1>
+            Assignments
+        </h1>
+
+        <p>
+            View assignments and deadlines for
+            {{ subject.name }}.
+        </p>
+
+    </div>
+
+
+    <!-- ASSIGNMENTS -->
+
+    <div class="assignments-grid">
+
+        {% for assignment in assignments %}
+
+        <div class="assignment-card">
+
+            <div class="assignment-top">
+
+                <span class="assignment-badge">
+                    ASSIGNMENT
+                </span>
+
+                {% if assignment.id in submitted_assignment_ids %}
+
+                <span class="status-badge status-submitted">
+                    ✓ Submitted
+                </span>
+
+                {% else %}
+
+                <span class="status-badge status-pending">
+                    Pending
+                </span>
+
+                {% endif %}
+
+            </div>
+
+            <div class="assignment-date">
+                Due: {{ assignment.due_date|date:"d M Y, h:i A" }}
+            </div>
+
+
+            <h3>
+                {{ assignment.title }}
+            </h3>
+
+
+            {% if assignment.description %}
+
+            <p>
+                {{ assignment.description }}
+            </p>
+
+            {% endif %}
+
+
+            <div class="assignment-actions">
+
+                {% if assignment.file %}
+
+                <a href="{{ assignment.file.url }}" class="assignment-btn" target="_blank">
+                    View Assignment →
+                </a>
+
+                {% endif %}
+
+
+                <a href="{% url 'academics:submit_assignment' assignment.id %}" class="assignment-btn">
+
+                    Submit Assignment →
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        {% empty %}
+
+        <div class="no-assignments">
+
+            <h3>
+                No assignments available
+            </h3>
+
+            <p>
+                There are currently no active assignments
+                for {{ subject.name }}.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

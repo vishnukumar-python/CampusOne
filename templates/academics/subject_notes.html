@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ subject.code }} Notes | CampusOne
+{% endblock %}
+
+{% block content %}
+
+<section class="student-dashboard">
+
+    <div class="dashboard-welcome">
+
+        <span class="dashboard-label">
+            {{ subject.code }}
+        </span>
+
+        <h1>
+            Study Notes
+        </h1>
+
+        <p>
+            {{ subject.name }}
+        </p>
+
+    </div>
+
+
+    <div class="dashboard-modules">
+
+        {% for note in notes %}
+
+            <div class="module-card">
+
+                <div class="module-icon">
+                    📄
+                </div>
+
+                <h3>
+                    {{ note.title }}
+                </h3>
+
+                <p>
+                    {% if note.description %}
+
+                        {{ note.description }}
+
+                    {% else %}
+
+                        Study material for
+                        {{ subject.name }}.
+
+                    {% endif %}
+                </p>
+
+                <p>
+                    Uploaded:
+                    {{ note.uploaded_at|date:"d M Y" }}
+                </p>
+
+                <a
+                    href="{{ note.file.url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Open Note →
+                </a>
+
+            </div>
+
+        {% empty %}
+
+            <div class="no-subjects">
+
+                <h3>
+                    No notes available yet
+                </h3>
+
+                <p>
+                    Notes for this subject
+                    will appear here once uploaded.
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

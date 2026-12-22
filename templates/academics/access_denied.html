@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Access Denied | CampusOne
+{% endblock %}
+
+{% block content %}
+
+<section class="student-dashboard">
+
+    <div class="dashboard-welcome">
+
+        <span class="dashboard-label">
+            ACCESS DENIED
+        </span>
+
+        <h1>
+            You cannot access this subject.
+        </h1>
+
+        <p>
+            This subject does not belong to your
+            current semester.
+        </p>
+
+        <a
+            href="{% url 'accounts:dashboard' %}"
+            class="subject-btn"
+        >
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

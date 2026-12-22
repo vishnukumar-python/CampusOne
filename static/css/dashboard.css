@@ -1,0 +1,546 @@
+/* =========================================
+   CAMPUSONE - STUDENT DASHBOARD
+========================================= */
+
+
+/* =========================================
+   DASHBOARD MAIN
+========================================= */
+
+.student-dashboard{
+    max-width:1200px;
+    margin:60px auto;
+    padding:0 24px;
+}
+
+
+/* =========================================
+   DASHBOARD WELCOME
+========================================= */
+
+.dashboard-welcome{
+    background:linear-gradient(135deg,#5b5ff5,#7c6cff);
+
+    color:#fff;
+
+    border-radius:28px;
+
+    padding:50px;
+
+    margin-bottom:40px;
+
+    box-shadow:
+        0 20px 50px rgba(91,95,245,.20);
+}
+
+.dashboard-label{
+    display:inline-block;
+
+    background:rgba(255,255,255,.18);
+
+    padding:8px 16px;
+
+    border-radius:30px;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    margin-bottom:18px;
+}
+
+.dashboard-welcome h1{
+    font-size:48px;
+
+    margin-bottom:15px;
+}
+
+.dashboard-welcome p{
+    font-size:18px;
+
+    opacity:.9;
+}
+
+
+/* =========================================
+   DASHBOARD STATS
+========================================= */
+
+.dashboard-stats{
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:24px;
+
+    margin-bottom:50px;
+}
+
+.dashboard-stats .stat-card{
+    background:#fff;
+
+    border:1px solid #edf1f7;
+
+    border-radius:22px;
+
+    padding:28px;
+
+    transition:.3s;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,.05);
+}
+
+.dashboard-stats .stat-card:hover{
+    transform:translateY(-8px);
+
+    box-shadow:
+        0 20px 40px rgba(91,95,245,.12);
+}
+
+.dashboard-stats .stat-card span{
+    color:#6b7280;
+
+    font-size:15px;
+}
+
+.dashboard-stats .stat-card h2{
+    font-size:42px;
+
+    color:#5b5ff5;
+
+    margin:14px 0;
+}
+
+.dashboard-stats .stat-card p{
+    color:#8a92a3;
+}
+
+
+/* =========================================
+   MY SUBJECTS
+========================================= */
+
+.my-subjects-section{
+    margin-bottom:60px;
+}
+
+.my-subjects-section .section-heading{
+    margin-bottom:25px;
+}
+
+.my-subjects-section .section-heading h2{
+    margin-top:14px;
+
+    font-size:30px;
+
+    color:#172033;
+}
+
+.my-subjects-section .section-heading p{
+    margin-top:8px;
+
+    color:#747b8c;
+
+    font-size:15px;
+}
+
+
+/* SUBJECT GRID */
+
+.subjects-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(260px,1fr));
+
+    gap:22px;
+}
+
+
+/* =========================================
+   SUBJECT CARD
+========================================= */
+
+.subject-card{
+    background:#ffffff;
+
+    padding:28px;
+
+    border:1px solid #e7eaf1;
+
+    border-radius:18px;
+
+    box-shadow:
+        0 10px 30px rgba(31,37,70,.05);
+
+    transition:.25s ease;
+}
+
+.subject-card:hover{
+    transform:translateY(-5px);
+
+    border-color:#d8dbff;
+
+    box-shadow:
+        0 18px 40px rgba(31,37,70,.10);
+}
+
+
+/* SUBJECT CARD TOP */
+
+.subject-card-top{
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:22px;
+}
+
+.subject-icon{
+    width:52px;
+    height:52px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    background:#eeefff;
+
+    border-radius:14px;
+
+    font-size:25px;
+}
+
+.subject-code{
+    background:#f3f4ff;
+
+    color:#5b5ff5;
+
+    padding:7px 12px;
+
+    border-radius:20px;
+
+    font-size:12px;
+
+    font-weight:800;
+
+    letter-spacing:.5px;
+}
+
+
+/* SUBJECT DETAILS */
+
+.subject-card h3{
+    color:#172033;
+
+    font-size:21px;
+
+    line-height:1.35;
+}
+
+.subject-semester{
+    margin-top:8px;
+
+    color:#858b9b;
+
+    font-size:14px;
+}
+
+
+/* SUBJECT INFO */
+
+.subject-info{
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:10px;
+
+    margin-top:22px;
+
+    padding-top:18px;
+
+    border-top:1px solid #edf0f5;
+
+    color:#747b8c;
+
+    font-size:13px;
+}
+
+
+/* SUBJECT BUTTON */
+
+.subject-btn{
+    display:inline-block;
+
+    margin-top:24px;
+
+    color:#5b5ff5;
+
+    font-size:14px;
+
+    font-weight:800;
+
+    text-decoration:none;
+}
+
+.subject-btn:hover{
+    text-decoration:underline;
+}
+
+
+/* =========================================
+   NO SUBJECTS
+========================================= */
+
+.no-subjects{
+    background:#ffffff;
+
+    padding:35px;
+
+    border:1px dashed #d8dce7;
+
+    border-radius:18px;
+
+    text-align:center;
+}
+
+.no-subjects h3{
+    color:#172033;
+}
+
+.no-subjects p{
+    margin-top:8px;
+
+    color:#858b9b;
+}
+
+
+/* =========================================
+   DASHBOARD MODULES
+========================================= */
+
+.dashboard-modules{
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(260px,1fr));
+
+    gap:28px;
+
+    margin-top:70px;
+}
+
+.module-card{
+    position:relative;
+
+    overflow:hidden;
+
+    background:#fff;
+
+    border:1px solid #e7eaf1;
+
+    border-radius:22px;
+
+    padding:32px;
+
+    box-shadow:
+        0 10px 30px rgba(31,37,70,.06);
+
+    transition:.35s ease;
+}
+
+.module-card::before{
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+        linear-gradient(135deg,#5b5ff5,#7c6cff);
+
+    opacity:0;
+
+    transition:.35s;
+}
+
+.module-card:hover{
+    transform:translateY(-10px);
+
+    box-shadow:
+        0 25px 50px rgba(91,95,245,.15);
+}
+
+.module-card:hover::before{
+    opacity:.04;
+}
+
+.module-card > *{
+    position:relative;
+
+    z-index:2;
+}
+
+
+/* MODULE ICON */
+
+.module-icon{
+    width:70px;
+    height:70px;
+
+    display:flex;
+
+    align-items:center;
+    justify-content:center;
+
+    border-radius:18px;
+
+    background:#eef2ff;
+
+    color:#5b5ff5;
+
+    font-size:30px;
+
+    margin-bottom:22px;
+
+    transition:.35s;
+}
+
+.module-card:hover .module-icon{
+    transform:rotate(8deg) scale(1.08);
+}
+
+
+/* MODULE CONTENT */
+
+.module-card h3{
+    font-size:24px;
+
+    color:#172033;
+
+    margin-bottom:14px;
+}
+
+.module-card p{
+    color:#6b7280;
+
+    line-height:1.7;
+
+    margin-bottom:28px;
+}
+
+.module-card a{
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    text-decoration:none;
+
+    color:#5b5ff5;
+
+    font-weight:700;
+
+    transition:.3s;
+}
+
+.module-card:hover a{
+    gap:14px;
+}
+
+
+/* =========================================
+   DASHBOARD RESPONSIVE
+========================================= */
+
+@media(max-width:900px){
+
+    .dashboard-stats{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+}
+
+
+@media(max-width:650px){
+
+    .student-dashboard{
+        margin:40px auto;
+
+        padding:0 18px;
+    }
+
+    .dashboard-welcome{
+        padding:32px 24px;
+
+        border-radius:22px;
+    }
+
+    .dashboard-welcome h1{
+        font-size:34px;
+    }
+
+    .dashboard-stats{
+        grid-template-columns:1fr;
+    }
+
+    .subjects-grid{
+        grid-template-columns:1fr;
+    }
+
+    .subject-info{
+        flex-direction:column;
+    }
+
+    .dashboard-modules{
+        grid-template-columns:1fr;
+    }
+
+}
+/* =========================================
+   SUBJECT VIEW BUTTON - FIX
+========================================= */
+
+.subject-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-top: 22px;
+    padding: 12px 20px;
+
+    background: #5b5ff5;
+    color: #ffffff !important;
+
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+
+    border: none;
+    border-radius: 10px;
+
+    width: auto;
+    min-width: 145px;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+}
+
+.subject-btn:hover {
+    background: #4b4fe5;
+    color: #ffffff !important;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 18px rgba(91, 95, 245, 0.25);
+}

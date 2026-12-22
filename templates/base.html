@@ -1,0 +1,113 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}CampusOne{% endblock %}</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="nav-container">
+
+            <a href="/" class="logo">
+                Campus<span>One</span>
+            </a>
+
+            <div class="nav-links">
+
+                <a href="/">Home</a>
+
+                <a href="/#features">Features</a>
+
+                <a href="/#ai">Campus AI</a>
+
+
+                {% if user.is_authenticated %}
+
+                    <!-- Logged-in User -->
+                    <div class="user-badge">
+
+                        {{ user.first_name|default:user.username }}
+
+                        <span>
+                            {{ user.get_role_display }}
+                        </span>
+
+                    </div>
+
+                    <!-- Logout -->
+                    <a href="{% url 'accounts:logout' %}"
+                       class="nav-btn">
+                        Logout
+                    </a>
+
+
+                {% else %}
+
+                    <!-- Login -->
+                    <a href="{% url 'accounts:login' %}">
+                        Login
+                    </a>
+
+                    <!-- Signup -->
+                    <a href="{% url 'accounts:signup' %}"
+                       class="nav-btn">
+                        Sign Up
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- PAGE CONTENT -->
+    <main>
+
+        {% block content %}
+
+        {% endblock %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div>
+
+            <h3>
+                Campus<span>One</span>
+            </h3>
+
+            <p>
+                AI-Powered Smart Campus Platform
+            </p>
+
+        </div>
+
+        <p>
+            © 2026 CampusOne
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

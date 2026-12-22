@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ subject.name }} | CampusOne
+{% endblock %}
+
+
+{% block content %}
+
+<section class="student-dashboard">
+
+    <!-- SUBJECT HEADER -->
+
+    <div class="dashboard-welcome">
+
+        <span class="dashboard-label">
+            {{ subject.code }}
+        </span>
+
+        <h1>
+            {{ subject.name }}
+        </h1>
+
+        <p>
+            Semester {{ subject.semester.number }}
+            • {{ subject.credits }} Credits
+        </p>
+
+    </div>
+
+
+    <!-- SUBJECT MODULES -->
+
+    <div class="dashboard-modules">
+
+        <!-- NOTES -->
+
+        <div class="module-card">
+
+            <div class="module-icon">
+                📚
+            </div>
+
+            <h3>Notes</h3>
+
+            <p>
+                Access study notes and learning
+                material for {{ subject.code }}.
+            </p>
+
+            <a href="{% url 'academics:subject_notes' subject.id %}">
+                View Notes →
+            </a>
+
+        </div>
+
+
+        <!-- PREVIOUS YEAR PAPERS -->
+
+        <div class="module-card">
+
+            <div class="module-icon">
+                📄
+            </div>
+
+            <h3>Previous Year Papers</h3>
+
+            <p>
+                Practice previous year questions
+                and exam papers.
+            </p>
+
+            <a href="{% url 'academics:subject_pyqs' subject.id %}">
+                View PYQs →
+            </a>
+
+        </div>
+
+
+        <!-- ASSIGNMENTS -->
+
+        <div class="module-card">
+
+            <div class="module-icon">
+                📝
+            </div>
+
+            <h3>Assignments</h3>
+
+            <p>
+                View assignments and submission
+                information.
+            </p>
+
+            <a href="{% url 'academics:subject_assignments' subject.id %}">
+                View Assignments →
+            </a>
+
+        </div>
+
+
+        <!-- CAMPUS AI -->
+
+        <div class="module-card">
+
+            <div class="module-icon">
+                🤖
+            </div>
+
+            <h3>Ask Campus AI</h3>
+
+            <p>
+                Ask AI questions specifically about
+                {{ subject.name }}.
+            </p>
+
+            <a href="#">
+                Ask AI →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

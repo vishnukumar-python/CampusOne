@@ -1,0 +1,31 @@
+/* =========================================
+   CAMPUSONE - MAIN CSS IMPORTS
+========================================= */
+
+/* CORE */
+@import url("variables.css");
+@import url("base.css");
+
+/* COMPONENTS */
+@import url("navbar.css");
+@import url("buttons.css");
+@import url("cards.css");
+@import url("tables.css");
+
+/* PAGES */
+@import url("home.css");
+@import url("dashboard.css");
+@import url("forms.css");
+@import url("academics.css");
+@import url("pyq.css");
+@import url("teacher.css");
+
+/* UTILITIES */
+@import url("utilities.css");
+
+/* RESPONSIVE */
+@import url("responsive.css");
+
+/* FOOTER */
+@import url("footer.css");
+@import url("attendance.css");

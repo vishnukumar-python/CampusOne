@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ subject.code }} PYQs | CampusOne
+{% endblock %}
+
+{% block content %}
+
+<section class="student-dashboard">
+
+    <!-- Page Header -->
+
+    <div class="dashboard-welcome">
+
+        <span class="dashboard-label">
+            {{ subject.code }}
+        </span>
+
+        <h1>
+            Previous Year Papers
+        </h1>
+
+        <p>
+            {{ subject.name }}
+        </p>
+
+    </div>
+
+    <!-- PYQ Cards -->
+
+    <div class="pyq-grid">
+
+        {% for pyq in pyqs %}
+
+        <div class="campus-card pyq-card">
+
+            <div class="card-icon">
+                📄
+            </div>
+
+            <h3 class="card-title">
+                {{ pyq.title }}
+            </h3>
+
+            <p class="card-text">
+                {{ pyq.year }} • {{ pyq.get_exam_type_display }}
+            </p>
+
+            <a href="{{ pyq.file.url }}"
+               target="_blank"
+               class="campus-btn campus-btn-primary">
+                Download PDF
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <div class="campus-card">
+
+            <div class="card-icon">
+                📂
+            </div>
+
+            <h3 class="card-title">
+                No Previous Year Papers Available
+            </h3>
+
+            <p class="card-text">
+                Admin has not uploaded any PYQs yet.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

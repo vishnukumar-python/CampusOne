@@ -1,0 +1,80 @@
+/* =========================================
+   CAMPUSONE - FOOTER
+========================================= */
+
+/* =========================================
+   CAMPUSONE - FOOTER
+========================================= */
+
+.footer {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    padding: 35px 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-top: 1px solid #e7eaf1;
+
+    background: #ffffff;
+}
+
+
+/* CAMPUSONE LOGO TEXT */
+
+.footer h3 {
+    margin: 0;
+
+    color: #172033;
+
+    font-size: 24px;
+    font-weight: 800;
+}
+
+
+.footer h3 span {
+    color: #5b5ff5;
+}
+
+
+/* TAGLINE */
+
+.footer div p {
+    margin-top: 7px;
+
+    color: #7b8292;
+
+    font-size: 14px;
+}
+
+
+/* COPYRIGHT */
+
+.footer > p {
+    margin: 0;
+
+    color: #8a90a0;
+
+    font-size: 14px;
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .footer {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 20px;
+
+        padding: 30px 20px;
+    }
+
+}

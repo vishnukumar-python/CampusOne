@@ -1,0 +1,162 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Class Attendance | CampusOne{% endblock %}
+
+{% block content %}
+<div class="attendance-container">
+    <div class="attendance-card">
+
+        <div class="attendance-header">
+            <span class="attendance-badge">TEACHER PANEL</span>
+            <h1>Class Attendance</h1>
+            <p>Mark attendance for your entire class in one place.</p>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="attendance-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Subject and Date Filter -->
+        <form method="GET" class="attendance-form">
+
+            <div class="form-group">
+                <label for="subject">Select Subject</label>
+
+                <select name="subject" id="subject" required>
+                    <option value="">Choose a subject</option>
+
+                    {% for subject in subjects %}
+                        <option value="{{ subject.id }}"
+                            {% if selected_subject and selected_subject.id == subject.id %}selected{% endif %}>
+                            {{ subject.code }} - {{ subject.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="date">Attendance Date</label>
+
+                <input
+                    type="date"
+                    id="date"
+                    name="date"
+                    value="{{ selected_date }}"
+                    required
+                >
+            </div>
+
+            <button type="submit" class="save-btn">
+                Load Students
+            </button>
+
+        </form>
+
+        {% if selected_subject %}
+
+            <div class="class-heading">
+                <h2>{{ selected_subject.name }}</h2>
+                <p>
+                    {{ student_rows|length }} students · {{ selected_date }}
+                </p>
+            </div>
+
+            {% if student_rows %}
+
+                <!-- Bulk Attendance Form -->
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <input
+                        type="hidden"
+                        name="subject"
+                        value="{{ selected_subject.id }}"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="date"
+                        value="{{ selected_date }}"
+                    >
+
+                    <div class="attendance-table-wrapper">
+
+                        <table class="attendance-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Student</th>
+                                    <th>Username</th>
+                                    <th>Attendance Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for row in student_rows %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+
+                                        <td>
+                                            {{ row.student.get_full_name|default:row.student.username }}
+                                        </td>
+
+                                        <td>
+                                            {{ row.student.username }}
+                                        </td>
+
+                                        <td>
+                                            <div class="attendance-options">
+
+                                                <label>
+                                                    <input
+                                                        type="radio"
+                                                        name="attendance_{{ row.student.id }}"
+                                                        value="present"
+                                                        {% if row.status == True %}checked{% endif %}
+                                                        required
+                                                    >
+                                                    Present
+                                                </label>
+
+                                                <label>
+                                                    <input
+                                                        type="radio"
+                                                        name="attendance_{{ row.student.id }}"
+                                                        value="absent"
+                                                        {% if row.status == False %}checked{% endif %}
+                                                        required
+                                                    >
+                                                    Absent
+                                                </label>
+
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                    <button type="submit" class="save-btn">
+                        Save Class Attendance
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <p>No students found in this semester.</p>
+
+            {% endif %}
+
+        {% endif %}
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,274 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Teacher Dashboard | CampusOne
+{% endblock %}
+
+{% block content %}
+
+<div class="container" style="padding:40px;">
+
+    <section class="teacher-dashboard">
+
+        <div class="teacher-header">
+
+            <div>
+
+                <h1>Teacher Dashboard</h1>
+
+                <p>
+                    Welcome back,
+                    <strong>{{ request.user.first_name|default:request.user.username }}</strong>
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="subject-card">
+
+            <div class="subject-icon">
+
+                <i class="bi bi-journal-bookmark-fill"></i>
+
+            </div>
+
+            <div>
+
+                <h2>{{ teacher_subject.name }}</h2>
+
+                <p>
+                    {{ teacher_subject.code }}
+                    •
+                    Semester {{ teacher_subject.semester.number }}
+                </p>
+
+            </div>
+
+        </div>
+        <!-- PYQ MANAGEMENT -->
+
+        <div class="teacher-actions">
+
+            <a href="{% url 'academics:upload_pyq' %}" class="teacher-action-btn">
+
+                <i class="bi bi-cloud-arrow-up-fill"></i>
+
+                Upload PYQ
+
+            </a>
+
+            <a href="{% url 'academics:manage_pyqs' %}" class="teacher-action-btn secondary">
+
+                <i class="bi bi-folder2-open"></i>
+
+                Manage PYQs
+
+            </a>
+
+<a href="{% url 'academics:mark_attendance' %}" class="teacher-action-btn">
+    <i class="bi bi-calendar-check"></i>
+    Mark Attendance
+</a>
+
+
+        </div>
+
+
+        <div class="teacher-stats">
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+
+                <div class="stat-title">
+                    Students
+                </div>
+
+                <div class="stat-number">
+                    {{ total_students }}
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-journal-text"></i>
+                </div>
+
+                <div class="stat-title">
+                    Assignments
+                </div>
+
+                <div class="stat-number">
+                    {{ total_assignments }}
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+
+                <div class="stat-title">
+                    Pending Reviews
+                </div>
+
+                <div class="stat-number">
+                    {{ pending_reviews }}
+                </div>
+
+            </div>
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+
+                <div class="stat-title">
+                    Reviewed
+                </div>
+
+                <div class="stat-number">
+                    {{ reviewed }}
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="table-header">
+
+            <div>
+
+                <h2>Student Submission Management</h2>
+
+                <p>Review and manage submitted assignments.</p>
+
+            </div>
+
+            <form method="GET">
+
+                <input type="text" name="q" class="teacher-search" placeholder="Search Student..."
+                    value="{{ request.GET.q }}">
+
+            </form>
+
+        </div>
+
+
+        <section class="teacher-table-section">
+
+            <div class="table-responsive">
+
+                <table class="teacher-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Student</th>
+                            <th>Course</th>
+                            <th>Semester</th>
+                            <th>Subject</th>
+                            <th>Assignment</th>
+                            <th>Status</th>
+                            <th>Marks</th>
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for submission in all_submissions %}
+
+                        <tr>
+
+                            <td>
+                                <strong>{{ submission.student.username }}</strong>
+                            </td>
+
+                            <td>{{ submission.student.course }}</td>
+
+                            <td>{{ submission.student.semester }}</td>
+
+                            <td>{{ submission.assignment.subject.name }}</td>
+
+                            <td>{{ submission.assignment.title }}</td>
+
+                            <td>
+
+                                {% if submission.is_reviewed %}
+
+                                <span class="reviewed-badge">
+                                    Reviewed
+                                </span>
+
+                                {% else %}
+
+                                <span class="pending-badge">
+                                    Pending
+                                </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {{ submission.marks|default:"--" }}
+
+                            </td>
+
+                            <td>
+
+                                <a href="{{ submission.file.url }}" target="_blank" class="table-btn download-btn">
+
+                                    <i class="bi bi-download"></i>
+                                    Download
+
+                                </a>
+                                <a href="{% url 'accounts:review_submission' submission.id %}"
+                                    class="table-btn review-btn">
+
+                                    <i class="bi bi-pencil-square"></i>
+                                    Review
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="8" style="text-align:center;padding:30px;">
+                                No submissions available.
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+</div>
+
+{% endblock %}

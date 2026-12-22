@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Login | CampusOne
+{% endblock %}
+
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-card">
+
+        <div class="auth-header">
+
+            <span class="auth-badge">
+                CAMPUSONE PORTAL
+            </span>
+
+            <h1>
+                Welcome back
+            </h1>
+
+            <p>
+                Login to access your smart campus dashboard,
+                academics and AI-powered tools.
+            </p>
+
+        </div>
+
+
+        {% if error %}
+
+            <div class="login-error">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+
+        <form
+            method="POST"
+            class="auth-form"
+        >
+
+            {% csrf_token %}
+
+
+            <p>
+
+                <label>
+                    Username
+                </label>
+
+                <input
+                    type="text"
+                    name="username"
+                    placeholder="Enter your username"
+                    required
+                >
+
+            </p>
+
+
+            <p>
+
+                <label>
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                >
+
+            </p>
+
+
+            <button
+                type="submit"
+                class="primary-btn auth-submit"
+            >
+
+                Login →
+
+            </button>
+
+        </form>
+
+
+        <div class="auth-footer">
+
+            <p>
+
+                Don't have an account?
+
+                <a href="{% url 'accounts:signup' %}">
+                    Create Account
+                </a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

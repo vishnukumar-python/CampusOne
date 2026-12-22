@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Submit Assignment | CampusOne
+{% endblock %}
+
+
+{% block content %}
+
+<section class="student-dashboard">
+
+    <!-- HEADER -->
+
+    <div class="dashboard-welcome">
+
+        <span class="dashboard-label">
+            {{ assignment.subject.code }}
+        </span>
+
+        <h1>
+            Submit Assignment
+        </h1>
+
+        <p>
+            {{ assignment.title }}
+        </p>
+
+    </div>
+
+
+    <!-- SUBMISSION CARD -->
+
+    <div class="submission-card">
+
+        <div class="submission-info">
+
+            <h2>
+                {{ assignment.title }}
+            </h2>
+
+            {% if assignment.description %}
+
+            <p>
+                {{ assignment.description }}
+            </p>
+
+            {% endif %}
+
+
+            <div class="submission-meta">
+
+                <span>
+                    📚 {{ assignment.subject.name }}
+                </span>
+
+                <span>
+                    ⏰ Due:
+                    {{ assignment.due_date|date:"d M Y, h:i A" }}
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- EXISTING SUBMISSION -->
+
+        {% if submission %}
+
+        <div class="submission-status">
+
+            <span class="submitted-badge">
+                ✓ Submitted
+            </span>
+
+            <p>
+                Submitted on
+                {{ submission.submitted_at|date:"d M Y, h:i A" }}
+            </p>
+
+            <a href="{{ submission.file.url }}"
+               target="_blank">
+                View Current Submission →
+            </a>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- UPLOAD FORM -->
+
+        <form method="POST"
+              enctype="multipart/form-data"
+              class="submission-form">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label>
+                    {% if submission %}
+                        Upload New File (Resubmit)
+                    {% else %}
+                        Upload Your Assignment
+                    {% endif %}
+                </label>
+
+                {{ form.file }}
+
+                {% if form.file.errors %}
+
+                    <div class="form-error">
+                        {{ form.file.errors }}
+                    </div>
+
+                {% endif %}
+
+                <small>
+                    Accepted formats: PDF, DOC, DOCX
+                </small>
+
+            </div>
+
+
+            <button type="submit"
+                    class="assignment-btn">
+
+                {% if submission %}
+                    Resubmit Assignment →
+                {% else %}
+                    Submit Assignment →
+                {% endif %}
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

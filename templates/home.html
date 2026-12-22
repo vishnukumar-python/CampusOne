@@ -1,0 +1,325 @@
+{% extends 'base.html' %}
+
+{% block title %}
+CampusOne | AI-Powered Smart Campus
+{% endblock %}
+
+{% block content %}
+
+
+<!-- ================= HERO SECTION ================= -->
+
+<section class="hero">
+
+    <!-- LEFT SIDE -->
+    <div class="hero-content">
+
+        <div class="ai-badge">
+            ✨ AI-Powered Smart Campus
+        </div>
+
+        <h1>
+            Your Entire Campus.
+            <span>One Intelligent Platform.</span>
+        </h1>
+
+        <p>
+            CampusOne brings academics, attendance,
+            placements and AI-powered assistance together
+            in one intelligent ecosystem.
+        </p>
+
+
+        <!-- BUTTONS -->
+
+        <div class="hero-buttons">
+
+            {% if user.is_authenticated %}
+
+            <a href="{% url 'accounts:dashboard' %}" class="primary-btn">
+                Open Dashboard →
+            </a>
+
+            <a href="#ai" class="secondary-btn">
+                Explore Campus AI
+            </a>
+
+            {% else %}
+
+            <a href="{% url 'accounts:signup' %}" class="primary-btn">
+                Get Started →
+            </a>
+
+            <a href="#features" class="secondary-btn">
+                Explore Features
+            </a>
+
+            {% endif %}
+
+        </div>
+        <div class="hero-stats">
+
+            <div class="stat-box">
+                <h3>1200+</h3>
+                <p>Study Notes</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>500+</h3>
+                <p>Previous Papers</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>92%</h3>
+                <p>Attendance</p>
+            </div>
+
+            <div class="stat-box">
+                <h3>24/7</h3>
+                <p>Campus AI</p>
+            </div>
+
+        </div>
+
+
+        <!-- LOGGED-IN USER -->
+
+        {% if user.is_authenticated %}
+
+        <div class="welcome-card">
+
+            <div>
+
+                <small>
+                    WELCOME BACK
+                </small>
+
+                <h3>
+                    {{ user.first_name|default:user.username }} 👋
+                </h3>
+
+            </div>
+
+            <span class="role-badge">
+                {{ user.get_role_display }}
+            </span>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- RIGHT SIDE DASHBOARD PREVIEW -->
+
+    <div class="hero-visual">
+
+        <div class="dashboard-preview">
+
+            <div class="preview-header">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+
+            <div class="preview-content">
+
+
+                <div class="preview-top">
+
+                    <div>
+                        <p class="dashboard-label">SMART CAMPUS</p>
+                        <h2>
+                            Good Morning
+                            <i class="bi bi-hand-thumbs-up"></i>
+                        </h2>
+                        <span class="dashboard-date">Saturday, 25 July</span>
+                    </div>
+
+                    <div class="online-badge">
+                        ● Online
+                    </div>
+
+                </div>
+
+                <div class="preview-grid">
+
+                    <div class="stat-card">
+                        <span>Attendance</span>
+                        <strong>84%</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Assignments</span>
+                        <strong>03</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Job Matches</span>
+                        <strong>07</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Campus AI</span>
+                        <strong>Ready</strong>
+                    </div>
+
+                </div>
+
+                <div class="schedule-card">
+
+                    <h4>Today's Schedule</h4>
+
+                    <ul>
+                        <li><i class="bi bi-book"></i> DBMS Lecture</li>
+                        <li><i class="bi bi-laptop"></i> Python Lab</li>
+                        <li><i class="bi bi-briefcase"></i> Placement Session</li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+
+
+
+        </div>
+
+    </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= FEATURES SECTION ================= -->
+
+<section class="features-section" id="features">
+
+    <div class="section-heading">
+
+        <span>
+            CAMPUSONE ECOSYSTEM
+        </span>
+
+        <h2>
+            Everything You Need in One Place
+        </h2>
+
+        <p>
+            One connected platform built for
+            modern students, faculty and institutions.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+
+        <!-- CAMPUS AI -->
+
+        <div class="feature-card" id="ai">
+
+            <div class="feature-icon">
+                <i class="bi bi-robot"></i>
+            </div>
+
+            <h3>
+                Campus AI
+            </h3>
+
+            <p>
+                Ask questions from notes,
+                syllabus, PYQs and campus
+                information using AI.
+            </p>
+
+            <a href="#">
+                Explore AI →
+            </a>
+
+        </div>
+
+
+        <!-- ACADEMICS -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="bi bi-journal-text"></i>
+            </div>
+
+            <h3>
+                Smart Academics
+            </h3>
+
+            <p>
+                Access notes, PYQs,
+                assignments and AI-powered
+                study tools.
+            </p>
+
+            <a href="#">
+                View Academics →
+            </a>
+
+        </div>
+
+
+        <!-- ATTENDANCE -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="bi bi-bar-chart"></i>
+            </div>
+            <h3>
+                Attendance Intelligence
+            </h3>
+
+            <p>
+                Track attendance and receive
+                intelligent predictions,
+                alerts and insights.
+            </p>
+
+            <a href="#">
+                View Attendance →
+            </a>
+
+        </div>
+
+
+        <!-- CAREER -->
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="bi bi-briefcase"></i>
+            </div>
+            <h3>
+                Career Hub
+            </h3>
+
+            <p>
+                Discover internships,
+                placements and AI-based
+                skill matching.
+            </p>
+
+            <a href="#">
+                Explore Careers →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

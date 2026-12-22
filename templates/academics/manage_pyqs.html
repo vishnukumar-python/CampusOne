@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Manage PYQs | CampusOne
+{% endblock %}
+
+{% block content %}
+
+<section class="student-dashboard">
+
+    <div class="dashboard-welcome">
+
+        <span class="dashboard-label">
+            Teacher Panel
+        </span>
+
+        <h1>
+            Manage PYQs
+        </h1>
+
+        <p>
+            View and manage uploaded Previous Year Papers
+        </p>
+
+    </div>
+
+
+    <div class="campus-card">
+
+        <div style="overflow-x:auto;">
+
+            <table class="teacher-table">
+
+                <thead>
+                    <tr>
+                        <th>Subject</th>
+                        <th>Title</th>
+                        <th>Year</th>
+                        <th>Exam Type</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for pyq in pyqs %}
+
+                    <tr>
+
+                        <td>
+                            {{ pyq.subject.code }}
+                        </td>
+
+                        <td>
+                            {{ pyq.title }}
+                        </td>
+
+                        <td>
+                            {{ pyq.year }}
+                        </td>
+
+                        <td>
+                            {{ pyq.get_exam_type_display }}
+                        </td>
+
+                        <td>
+
+                            <a href="{{ pyq.file.url }}" target="_blank" class="table-btn download-btn">
+                                <i class="bi bi-download"></i>
+                                Download
+                            </a>
+                            <a href="{% url 'academics:edit_pyq' pyq.id %}" class="table-btn review-btn">
+                                <i class="bi bi-pencil-square"></i>
+                                Edit
+                            </a>
+
+                            <a href="{% url 'academics:delete_pyq' pyq.id %}" class="table-btn"
+                                onclick="return confirm('Are you sure you want to delete this PYQ?');">
+                                <i class="bi bi-trash"></i>
+                                Delete
+                            </a>
+
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="5" style="text-align:center;">
+                            No PYQs available.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

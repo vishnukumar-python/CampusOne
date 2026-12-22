@@ -1,0 +1,73 @@
+/* =========================================
+   CAMPUSONE - RESPONSIVE DESIGN
+========================================= */
+
+
+/* AUTH */
+
+@media (max-width: 600px) {
+
+    .auth-card {
+        padding: 30px 22px;
+    }
+
+    .auth-header h1 {
+        font-size: 28px;
+    }
+}
+
+
+/* =========================================
+   DASHBOARD - TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* =========================================
+   DASHBOARD - MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .student-dashboard {
+        padding: 40px 18px 70px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 34px;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-modules {
+        grid-template-columns: 1fr;
+    }
+
+    .subjects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .subject-info {
+        flex-direction: column;
+    }
+}
+
+
+/* =========================================
+   PYQ PAGE - MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .pyq-grid {
+        grid-template-columns: 1fr;
+    }
+}
